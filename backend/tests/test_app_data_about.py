@@ -157,13 +157,15 @@ def test_about_open_only_known_things(server, session, monkeypatch):  # noqa: F8
     assert api(server, session, "/api/about/open", {"what": "url", "url": "https://ffmpeg.org"})[0] == 200
     assert api(server, session, "/api/about/open", {"what": "issues"})[0] == 200
     assert api(server, session, "/api/about/open", {"what": "release"})[0] == 200
+    assert api(server, session, "/api/about/open", {"what": "channel"})[0] == 200
     assert opened == [("file", str(config.DATA_DIR)), ("file", str(about.NOTICES_FILE)), ("url", "https://ffmpeg.org"),
-                      ("url", "https://github.com/moonexecs/MAGPIE/issues"), ("url", "https://github.com/moonexecs/MAGPIE/releases/latest")]
+                      ("url", "https://github.com/moonexecs/MAGPIE/issues"), ("url", "https://github.com/moonexecs/MAGPIE/releases/latest"),
+                      ("url", "https://www.youtube.com/@moonexe")]
     for bad in ({"what": "url", "url": "https://evil.example"}, {"what": "url", "url": "file:///C:/Windows"},
                 {"what": "url"}, {"what": "path", "path": "C:\\Windows"}, {}):
         status, r = api(server, session, "/api/about/open", bad)
         assert status == 400, bad
-    assert len(opened) == 5
+    assert len(opened) == 6
 
 
 def test_open_url_refuses_non_https():

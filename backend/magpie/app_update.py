@@ -29,6 +29,7 @@ from .redact import redact
 log = logging.getLogger("magpie.app_update")
 
 REPO = "moonexecs/MAGPIE"          # "owner/name" on GitHub; empty = no check at all
+CHANNEL = "https://www.youtube.com/@moonexe"      # the link in the welcome message
 CHECK_EVERY = 24 * 3600
 _TAG = re.compile(r"^v?(\d{1,4}(?:\.\d{1,4}){1,3})$")
 
