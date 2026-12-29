@@ -114,3 +114,19 @@ def test_child_command(monkeypatch):
     monkeypatch.setattr(packaged, "FROZEN", True)
     monkeypatch.setattr(sys, "executable", r"C:\Apps\MAGPIE\MAGPIE.exe")
     assert packaged.child_command("magpie.ripper.deep") == [r"C:\Apps\MAGPIE\magpie-helper.exe", "deep"]
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="the mark is an NTFS thing")
+def test_unblock_takes_the_download_mark_off(tmp_path):
+    lib = tmp_path / "pythonnet" / "runtime" / "Python.Runtime.dll"
+    files = [lib, tmp_path / "webview" / "lib" / "WebView2Loader.dll", tmp_path / "tools" / "ffmpeg.exe"]
+    for f in files:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(b"MZ")
+        Path(f"{f}:Zone.Identifier").write_text("[ZoneTransfer]\nZoneId=3\n")
+    assert packaged.unblock(tmp_path) == 3
+    for f in files:
+        assert f.read_bytes() == b"MZ"
+        with pytest.raises(OSError):
+            open(f"{f}:Zone.Identifier")
+    assert packaged.unblock(tmp_path) == 0

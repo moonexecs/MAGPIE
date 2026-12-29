@@ -17,6 +17,10 @@ from . import __version__, config, packaged
 
 # --- Release notes: newest first. One line per change, in plain words. ---
 RELEASES: list[dict] = [
+    {"version": "1.1.1", "title": "Portable fix", "notes": [
+        "The portable version starts again after a normal download and unzip. Windows marks downloaded files, and that "
+        "stopped the window from opening.",
+    ]},
     {"version": "1.1.0", "title": "Your feedback", "notes": [
         "Saving is the same in every tool: a name, the folder and one big button with the size on it, always in view. "
         "MAGPIE keeps the folder you picked last.",

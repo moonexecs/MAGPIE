@@ -1,7 +1,7 @@
 ; The installer (Inno Setup). Run through installer/build.py, which passes the version.
 ; For the current user only, so Windows asks for no administrator password.
 #ifndef Version
-  #define Version "1.1.0"
+  #define Version "1.1.1"
 #endif
 
 [Setup]
@@ -10,7 +10,7 @@ AppName=MAGPIE
 AppVersion={#Version}
 AppVerName=MAGPIE {#Version}
 AppPublisher=moonexe
-VersionInfoVersion=1.1.0.0
+VersionInfoVersion=1.1.1.0
 VersionInfoDescription=MAGPIE Setup
 PrivilegesRequired=lowest
 DefaultDirName={localappdata}\Programs\MAGPIE

@@ -48,6 +48,28 @@ def child_command(module: str) -> list[str]:
     return [worker_python(), "-m", module]
 
 
+def unblock(folder: Path | None = None) -> int:
+    """Take Windows' "came from the internet" mark off MAGPIE's own libraries and programs; returns how many had it.
+
+    Unzipping a downloaded portable zip marks every file, and .NET refuses to load marked libraries, so the
+    window couldn't open. Python.Runtime.dll goes last: when it has no mark, everything was done before."""
+    folder = folder or BUNDLE
+    last = folder / "pythonnet" / "runtime" / "Python.Runtime.dll"
+    try:
+        with open(f"{last}:Zone.Identifier", "rb"):
+            pass
+    except OSError:
+        return 0
+    n = 0
+    for f in [*(p for p in folder.rglob("*") if p.suffix.lower() in (".dll", ".exe", ".pyd") and p != last), last]:
+        try:
+            os.remove(f"{f}:Zone.Identifier")
+            n += 1
+        except OSError:                       # no mark on this one, or the folder can't be written
+            pass
+    return n
+
+
 # --- the engine folder ---------------------------------------------------------------------------
 
 def updates_dir() -> Path:

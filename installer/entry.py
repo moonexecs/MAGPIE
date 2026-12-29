@@ -30,6 +30,7 @@ def window() -> int:
                                              "for example to your Documents or a USB stick, and start it again.", "MAGPIE", 0x30)
             return 1
     try:
+        packaged.unblock()
         from magpie.__main__ import main
         return main()
     except Exception as e:                    # no console to show it: a message box, and the log
