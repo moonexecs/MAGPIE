@@ -1,0 +1,50 @@
+# --- Local app data: settings, history, logs, temp files, download archive ---
+# (may contain personal paths; never commit)
+data/
+
+# --- Test output (downloaded media) ---
+test-output/
+
+# --- Python ---
+.venv/
+.venv-build/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+pip-report*.json
+
+# --- Node / frontend build ---
+node_modules/
+frontend/dist/
+
+# --- Cookies / secrets: never commit these, wherever they are ---
+cookies*.txt
+*.cookies
+.env
+.env.*
+
+# --- Media files that might be dropped in the repo by accident ---
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.part
+*.ytdl
+
+# --- OS / editor ---
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# --- Packaging: PyInstaller work files, and the finished installer (packaging/build.ps1) ---
+build/
+dist/
+release/
+
+# --- Personal test links (your own channels/accounts) ---
+scripts/test-links.txt

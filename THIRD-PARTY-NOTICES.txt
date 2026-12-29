@@ -1,0 +1,108 @@
+MAGPIE: third-party notices
+
+MAGPIE is built from the open-source parts below. Each keeps its own licence;
+follow the link for its full licence text and source code.
+FFmpeg and Deno are separate programs that MAGPIE starts; they are not part of MAGPIE's code.
+
+Programs MAGPIE runs
+--------------------
+FFmpeg + ffprobe: GPL v3 (Gyan.dev full build)
+    https://ffmpeg.org
+    cutting, converting and joining media; run as a separate program
+    The unchanged build from gyan.dev. Source code: https://ffmpeg.org/download.html
+Deno: MIT
+    https://deno.com
+    runs YouTube's challenge script for yt-dlp; a separate program
+Python: PSF License
+    https://www.python.org
+    the language MAGPIE's engine is written in
+Microsoft Edge WebView2: Microsoft software licence (part of Windows 11)
+    https://developer.microsoft.com/microsoft-edge/webview2/
+    draws the window
+
+Python packages
+---------------
+yt-dlp: Unlicense (public domain)
+    https://github.com/yt-dlp/yt-dlp
+    finds and downloads the videos
+yt-dlp-ejs: Unlicense, MIT and ISC
+    https://github.com/yt-dlp/ejs
+    YouTube's JavaScript challenge solver
+Starlette: BSD-3-Clause
+    https://www.starlette.io
+    the local server between the window and the engine
+Uvicorn: BSD-3-Clause
+    https://www.uvicorn.org
+    runs the local server (127.0.0.1 only)
+pywebview: BSD-3-Clause
+    https://pywebview.flowrl.com
+    the desktop window
+pythonnet: MIT
+    https://github.com/pythonnet/pythonnet
+    lets pywebview talk to WebView2
+clr_loader: MIT
+    https://github.com/pythonnet/clr-loader
+    part of pythonnet
+proxy_tools: MIT
+    https://github.com/jtushman/proxy_tools
+    used by pywebview
+bottle: MIT
+    https://bottlepy.org
+    used by pywebview
+AnyIO: MIT
+    https://github.com/agronholm/anyio
+    used by Starlette
+h11: MIT
+    https://github.com/python-hyper/h11
+    used by Uvicorn
+click: BSD-3-Clause
+    https://palletsprojects.com/p/click/
+    used by Uvicorn
+typing_extensions: PSF-2.0
+    https://github.com/python/typing_extensions
+    used by several packages
+cffi: MIT-0
+    https://cffi.readthedocs.io
+    used by pythonnet
+pycparser: BSD-3-Clause
+    https://github.com/eliben/pycparser
+    used by cffi
+Requests: Apache-2.0
+    https://requests.readthedocs.io
+    used by yt-dlp
+urllib3: MIT
+    https://urllib3.readthedocs.io
+    used by yt-dlp
+charset-normalizer: MIT
+    https://github.com/jawah/charset_normalizer
+    used by Requests
+idna: BSD-3-Clause
+    https://github.com/kjd/idna
+    used by Requests
+certifi: MPL-2.0
+    https://github.com/certifi/python-certifi
+    trusted certificates for yt-dlp
+Brotli: MIT
+    https://github.com/google/brotli
+    used by yt-dlp
+websockets: BSD-3-Clause
+    https://github.com/python-websockets/websockets
+    used by yt-dlp
+PyCryptodomex: BSD-2-Clause and public domain
+    https://www.pycryptodome.org
+    used by yt-dlp
+Mutagen: GPL-2.0-or-later
+    https://github.com/quodlibet/mutagen
+    installed with yt-dlp (MAGPIE tags files with FFmpeg)
+
+In the window
+-------------
+React: MIT
+    https://react.dev
+    the window's interface
+React DOM: MIT
+    https://react.dev
+    the window's interface
+hls.js: Apache-2.0
+    https://github.com/video-dev/hls.js
+    plays HLS previews (Twitch, some YouTube)

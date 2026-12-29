@@ -1,0 +1,22 @@
+{
+  "name": "magpie-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "MAGPIE's window UI (React + TypeScript, built by Vite into frontend/dist, served by the local Python server).",
+  "scripts": {
+    "build": "tsc --noEmit -p . && vite build",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "hls.js": "1.7.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.4"
+  }
+}
