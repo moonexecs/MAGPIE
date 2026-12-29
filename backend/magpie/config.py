@@ -186,6 +186,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "watch_clipboard": False,       # offer to load supported links you copy (clipboard.py)
     # Toolkit tabs
     "last_tab": "downloader",       # downloader | converter | trimmer | ripper | design
+    "welcome_message": True,        # The welcome pop-up when MAGPIE opens; False after "Don't show again"
     "welcome_done": False,          # The first-run welcome on Home was closed
     "start_on": "home",             # What MAGPIE shows at start: home | last (the last tab used)
     # File Converter: last target per kind of file, options per target group, where to save

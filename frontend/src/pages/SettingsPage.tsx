@@ -12,6 +12,7 @@ import { PLATFORM_NAMES } from "../util";
 import { PageHeader } from "./PageHeader";
 import { chooseCookieFile, chooseFolder } from "../pickers";
 import { askConfirm } from "../components/ConfirmDialog";
+import { showWelcome } from "../welcome";
 
 interface Props {
   state: AppState;
@@ -301,6 +302,9 @@ export function SettingsPage({ state, settings, save, onBack, onEngine }: Props)
           </label>
           <Toggle label="Watch the clipboard" hint="When you copy a YouTube, Twitch, TikTok, X, Instagram or SoundCloud link, MAGPIE offers to load it. Only links to those sites are looked at; nothing is stored or sent."
                   checked={!!settings.watch_clipboard} onChange={(v) => void set({ watch_clipboard: v })} />
+          <Toggle label="Show the welcome message when MAGPIE opens" hint="The thank-you note with the link for bugs and ideas."
+                  checked={settings.welcome_message !== false} onChange={(v) => void set({ welcome_message: v })} />
+          <div><button onClick={() => void showWelcome().then((never) => never && void set({ welcome_message: false }))}>Show it now</button></div>
           <div className="note">The window remembers its size, position and maximized state. Starting MAGPIE again brings this window to the front.</div>
         </Section>
 

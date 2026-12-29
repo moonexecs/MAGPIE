@@ -2,7 +2,15 @@
 Build the MAGPIE that goes to other people:  release/MAGPIE/ (the program) and, when Inno Setup is
 installed, release/MAGPIE-Setup.exe (the one file to send).
 
-    .venv-build\\Scripts\\python.exe installer\\build.py          (see the README, "Making the installer")
+    .venv-build\\Scripts\\python.exe installer\\build.py
+
+Once, for the build environment (Inno Setup 6 makes the installer: winget install --id JRSoftware.InnoSetup):
+
+    py -3.12 -m venv .venv-build
+    .venv-build\\Scripts\\python.exe -m pip install --require-hashes -r requirements-build.txt
+    .venv-build\\Scripts\\python.exe -m pip install --require-hashes --no-build-isolation -r requirements.txt
+    .venv-build\\Scripts\\python.exe -m pip install --require-hashes -r requirements-package.txt
+    .venv-build\\Scripts\\python.exe -m pip uninstall -y mutagen
 
 Only what the program needs goes in: no settings, history, logs, tests, source files or notes. The
 last step reads every file of the result and stops if this computer's user name or paths are in it.

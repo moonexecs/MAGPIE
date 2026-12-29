@@ -486,6 +486,7 @@ SETTABLE = {
     "last_tab": _choice(("downloader", "converter", "trimmer", "ripper", "design", "touchup")),
     "start_on": _choice(("home", "last")),
     # The first-run welcome on Home was closed
+    "welcome_message": _bool,
     "welcome_done": _bool,
     "converter": lambda v: _converter_settings(v),
     "trimmer": lambda v: _trimmer_settings(v),
@@ -1306,7 +1307,8 @@ async def api_about_open(request: Request) -> Response:
     Open something from the About page: {"what": "data"} = the data folder in Explorer,
     {"what": "notices"} = THIRD-PARTY-NOTICES.txt, {"what": "url", "url": ...} = one of the
     links listed in about.py in the default browser (any other link is refused),
-    {"what": "release"} = MAGPIE's own download page (fixed address, app_update.py).
+    {"what": "release"} = MAGPIE's own download page, "issues" = where to report bugs (fixed
+    addresses, app_update.py).
     """
     body = await _json(request)
     what = body.get("what")
@@ -1318,6 +1320,8 @@ async def api_about_open(request: Request) -> Response:
             await run_in_threadpool(desktop.open_file, about.NOTICES_FILE)
         elif what == "release" and app_update.REPO:
             await run_in_threadpool(desktop.open_url, app_update.page())
+        elif what == "issues" and app_update.REPO:
+            await run_in_threadpool(desktop.open_url, app_update.issues_page())
         elif what == "url":
             url = body.get("url")
             if not isinstance(url, str) or not about.known_url(url):

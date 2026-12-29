@@ -146,6 +146,7 @@ export interface Settings {
   youtube_ipv4: boolean;
   last_tab: ToolTab;
   start_on?: "home" | "last";   // what MAGPIE shows at start: Home (default) or the last tab used
+  welcome_message?: boolean;    // the pop-up when MAGPIE opens (welcome.tsx); false = "Don't show again"
   welcome_done?: boolean;       // the first-run welcome on Home was closed
   converter: ConverterSettings;
   trimmer?: TrimmerSettings;

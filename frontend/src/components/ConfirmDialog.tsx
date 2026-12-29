@@ -38,9 +38,10 @@ export function askChoice(message: string, opts: ConfirmOptions = {}): Promise<A
   return new Promise((resolve) => open({ ...opts, message, resolve }));
 }
 
-/** Something to read, with only an OK button. */
-export function showNotice(title: string, message: ReactNode): void {
-  show?.({ title, message, notice: true, resolve: () => undefined });
+/** Something to read: an OK button, and a second one if `opts.other` names it. Esc just closes it ("cancel"). */
+export function showNotice(title: string, message: ReactNode, opts: ConfirmOptions = {}): Promise<Answer> {
+  const open = show;
+  return new Promise((resolve) => (open ? open({ ...opts, title, message, notice: true, resolve }) : resolve("cancel")));
 }
 
 export function ConfirmHost() {
@@ -74,6 +75,7 @@ export function ConfirmHost() {
         // Enter on another focused button means that button.
         e.preventDefault();
         const on = e.target as HTMLElement;
+        if (on.closest?.("#confirm-msg button")) return on.click();      // a link in the text
         answer(on.closest?.(".confirm-cancel") ? "cancel" : on.closest?.(".confirm-other") ? "other" : "ok");
       } else if (e.key === "Tab") {
         // Keep focus on the buttons.

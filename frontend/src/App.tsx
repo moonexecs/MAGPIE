@@ -25,6 +25,7 @@
 // The Trimmer's preview proxies report their progress as "trim_preview".
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { showWelcome } from "./welcome";
 import { api, apiBlob, ApiError, listenEvents } from "./api";
 import { detectPlatform } from "./util";
 import { dataPicture, draggedLink, pictureLinks } from "./webDrop";
@@ -142,6 +143,7 @@ export function App() {
         setAppUpdate(s.app_update);
         if (s.settings.last_tab) setTabState(s.settings.last_tab);
         if (s.settings.start_on === "last") setHome(false);
+        if (s.settings.welcome_message !== false) void showWelcome().then((never) => never && updateSettings({ welcome_message: false }));
       })
       .catch((e: ApiError) => setError(e.body.message));
     return listenEvents((ev) => {

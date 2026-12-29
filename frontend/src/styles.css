@@ -1055,6 +1055,8 @@ input.tu-layer-name { padding: 3px 6px; }
 .confirm-box p { margin: 0 0 18px; line-height: 1.45; color: var(--text); }
 .confirm-box .demo-loud { text-align: center; font-weight: 700; color: #eef0f3; }
 .confirm-box .demo-love { color: var(--muted); font-style: italic; }
+.confirm-box .welcome-love { color: var(--muted); font-style: italic; text-align: center; }
+.confirm-box .link-button { border: none; background: none; padding: 0; color: var(--accent); text-decoration: underline; font: inherit; }
 .confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .confirm-actions button { min-width: 92px; }
 button.danger { background: var(--error); color: #1d0b0a; border-color: var(--error); font-weight: 600; }

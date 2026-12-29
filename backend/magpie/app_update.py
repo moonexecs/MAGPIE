@@ -37,6 +37,10 @@ def page() -> str:
     return f"https://github.com/{REPO}/releases/latest"
 
 
+def issues_page() -> str:
+    return f"https://github.com/{REPO}/issues"
+
+
 def numbers(version: str) -> tuple[int, ...]:
     """'1.10.0' -> (1, 10); trailing zeros don't count, so 1.2 and 1.2.0 are the same."""
     nums = [int(n) for n in version.split(".")] if re.fullmatch(r"\d+(\.\d+)*", version or "") else []
